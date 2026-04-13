@@ -1,0 +1,25 @@
+# ====================================================================
+# INICIO: REDIRECCIÓN TEMPORAL POR PAGO PENDIENTE
+#
+# Cuando el pago del cliente se haya CONFIRMADO y desees que el sitio
+# web sea público nuevamente, tienes DOS opciones:
+#
+# ====================================================================
+
+
+# ====================================================================
+# RESTO DE LA CONFIGURACIÓN ORIGINAL DE TU SITIO
+#
+# Asegúrate de que las siguientes líneas NO contengan la directiva
+# 'Redirect 302 / https://transportadorawillmar.com/pago_pendiente.html'
+# porque esa fue la que causó el bucle de redirección.
+# ====================================================================
+
+<IfModule mod_rewrite.c>
+# Nota: 'RewriteEngine On' solo necesita estar una vez activo en el archivo.
+# Si ya lo activamos arriba para la redirección temporal, puedes comentar
+# o borrar esta línea en este bloque si quieres evitar duplicidad,
+# aunque no debería causar problemas si se deja.
+# RewriteEngine On
+RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
